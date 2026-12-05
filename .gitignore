@@ -29,6 +29,9 @@ dist/
 build/
 .vite/
 
+# Old practice files (kept locally, not part of the project)
+_old_practice/
+
 # Editors and OS
 .vscode/
 .idea/
