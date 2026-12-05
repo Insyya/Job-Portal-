@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}JobPortal: Find jobs. Hire talent.{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>Find your next job.<br>Hire your next star.</h1>
+    <p class="lead">
+      One place for employers to post jobs and manage applicants,
+      and for job seekers to search, apply and track their applications.
+    </p>
+  </div>
+</section>
+
+<section class="roles">
+  <div class="container role-grid">
+    <div class="card">
+      <div class="card-icon">&#128188;</div>
+      <h2>I'm hiring</h2>
+      <p>Post jobs, review applicants and shortlist the best candidates.</p>
+      <a href="/accounts/signup/?role=employer" class="btn btn-primary">Sign up as Employer</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">&#128269;</div>
+      <h2>I'm looking for a job</h2>
+      <p>Search jobs, upload your resume, apply and track your status.</p>
+      <a href="/accounts/signup/?role=job_seeker" class="btn btn-primary">Sign up as Job Seeker</a>
+    </div>
+  </div>
+
+  <p class="signin-note">
+    Already have an account? <a href="/accounts/login/">Sign in</a>
+  </p>
+</section>
+
+<section class="steps">
+  <div class="container">
+    <h2>How it works</h2>
+    <ol class="step-list">
+      <li><strong>Create an account</strong> as an employer or a job seeker.</li>
+      <li><strong>Post or find jobs</strong> with search and filters.</li>
+      <li><strong>Apply and track</strong> every application from your dashboard.</li>
+    </ol>
+  </div>
+</section>
+{% endblock %}

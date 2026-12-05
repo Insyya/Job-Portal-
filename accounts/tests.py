@@ -28,3 +28,12 @@ def test_health_endpoint(client):
     response = client.get("/health/")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_landing_page_shows_role_signup_buttons(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "/accounts/signup/?role=employer" in html
+    assert "/accounts/signup/?role=job_seeker" in html
+    assert "/accounts/login/" in html

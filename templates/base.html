@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}JobPortal{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="{% url 'home' %}" class="logo">Job<span>Portal</span></a>
+      <nav class="nav-links">
+        {% if user.is_authenticated %}
+          <span class="muted">Hi, {{ user.username }}</span>
+        {% else %}
+          {# These pages are built in Week 2, Day 4. #}
+          <a href="/accounts/login/" class="btn btn-ghost">Sign in</a>
+          <a href="/accounts/signup/" class="btn btn-primary">Sign up</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">&copy; {% now "Y" %} JobPortal</div>
+  </footer>
+</body>
+</html>
