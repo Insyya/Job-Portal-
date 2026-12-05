@@ -51,10 +51,10 @@
 ### Week 2: Pages and users
 | Day | Learn | Build |
 |---|---|---|
-| 1 | URLs, views, templates | Home page and job list |
+| 1 | URLs, views, templates | **Landing page** (short intro + "I'm hiring" / "I'm looking for a job" / "Sign in" buttons) and job list |
 | 2 | Template inheritance, static files | `base.html` with a simple layout |
 | 3 | Class-based views (ListView, DetailView) | Job list and detail |
-| 4 | Authentication | Register (with role), login, logout |
+| 4 | Authentication | Register with the role pre-selected from the landing page button, login, logout; after login, send each user to their role's dashboard |
 | 5 | Forms and ModelForms | Employers create and edit jobs |
 | 6 | Mixins and permissions | Only owners can edit or delete their jobs |
 | 7 | pytest-django | Tests for job creation and permissions |
@@ -64,6 +64,7 @@
 - Resume upload: PDF only, size limit, **private** (only the applicant and that employer can download).
 - Employers change application status: pending, shortlisted, rejected.
 - Dashboards for both roles.
+- **Super admin (start):** add an `admin` role. The super admin uses Django's built-in `/admin/` (created with `createsuperuser`) to manage users, verify employers and remove spam jobs.
 - `seed_demo` management command with sample data.
 - **First deploy:** Render + Neon, with `DEBUG=False`.
 
@@ -108,7 +109,8 @@
 
 ### Week 7: Real API features
 - JWT with djangorestframework-simplejwt
-- Custom permissions (`IsEmployer`, `IsOwner`)
+- Custom permissions (`IsEmployer`, `IsOwner`, `IsAdmin`)
+- Admin API endpoints: platform stats, block/unblock users, verify employers, remove jobs
 - django-filter, search, pagination
 - Resume upload through the API
 - Swagger docs with drf-spectacular at `/api/docs/`
@@ -122,9 +124,9 @@ The frontend lives in `frontend/` in this repo.
 
 | Week | Build |
 |---|---|
-| 8 | Vite setup, login and register, JWT handling, protected routes, job list with search, filters and pagination |
+| 8 | Vite setup, **landing page** with role-based sign-up buttons, login and register, JWT handling, protected routes, job list with search, filters and pagination |
 | 9 | Job detail, apply with resume upload, job seeker dashboard |
-| 10 | Employer dashboard: post and edit jobs, applicants, status changes, report charts |
+| 10 | Employer dashboard: post and edit jobs, applicants, status changes, report charts. **Super admin dashboard:** platform stats (users, employers, jobs, applications), block/unblock users, verify employers, moderate job posts |
 
 Also: a "Waking up server…" loader (Render free plan sleeps) and one-click demo login buttons.
 
